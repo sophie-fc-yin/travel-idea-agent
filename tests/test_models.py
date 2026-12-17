@@ -37,3 +37,19 @@ def test_plan_draft_requires_positive_nights_and_travellers():
             reasoning="",
             caveats=[],
         )
+
+
+def test_plan_draft_budget_origin_and_flight_are_optional():
+    draft = PlanDraft(
+        destination_id="dest_lisbon",
+        accommodation_id="acc_1",
+        nights=3,
+        travellers=1,
+        reasoning="",
+        caveats=[],
+    )
+
+    assert draft.stated_budget is None
+    assert draft.origin_code is None
+    assert draft.flight_id is None
+    assert "stated_budget" not in PlanDraft.model_json_schema()["required"]

@@ -97,18 +97,29 @@ class PlanDraft(BaseModel):
 
     destination_id: str = Field(description="ID returned by list_destinations.")
     origin_code: str | None = Field(
-        description="Airport code of the origin, or null if the user gave no origin."
+        default=None,
+        description="Airport code of the origin. Leave out if the user gave no origin.",
     )
     flight_id: str | None = Field(
-        description="ID returned by search_flights, or null when there is no origin."
+        default=None,
+        description="ID returned by search_flights. Leave out when there is no origin.",
     )
     accommodation_id: str = Field(description="ID returned by list_accommodations.")
     nights: int = Field(gt=0, description="Defaults to 5 when the user gave no length.")
     travellers: int = Field(
-        gt=0, description="Defaults to 2 when the user gave no count."
+        gt=0,
+        description=(
+            "Worked out from the request: a stated number, 1 for 'I', 2 for a "
+            "couple, 3 for an unnumbered family. 1 when nothing says."
+        ),
     )
     stated_budget: StatedBudget | None = Field(
-        description="Null if the user gave no budget."
+        default=None,
+        description=(
+            "Only a total amount the user gave for the trip. Leave out when they "
+            "gave none. A per-night price cap is not a stated budget, and neither "
+            "is the cost you computed."
+        ),
     )
     reasoning: str = Field(
         description="Why this destination and stay fit the request."

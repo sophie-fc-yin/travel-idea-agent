@@ -124,3 +124,12 @@ def test_a_zero_price_cap_is_rejected():
         search_flights("JFK", "HND", max_price=0)
     with pytest.raises(ValueError):
         list_accommodations("dest_san_juan", max_price_per_night=0)
+
+
+def test_estimate_budget_for_one_traveller_is_one_room_and_one_return_flight():
+    budget = estimate_budget(
+        "acc_san_juan_casa_sol", nights=7, travellers=1, flight_id="fl_jfk_sju"
+    )
+
+    assert budget.accommodation_usd == 185 * 7
+    assert budget.flights_usd == 160 * 2

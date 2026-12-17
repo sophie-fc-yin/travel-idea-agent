@@ -27,8 +27,10 @@ it suits).
 Do not judge price, budget, flights, dates or trip length; those are checked
 elsewhere. Do not penalise the plan for qualities the user never asked for.
 
-A quality counts as unmet when the destination or stay description does not
-support it. An unmet quality is disclosed when a caveat names it. Caveats about
+The descriptions you are given are the only source of truth about the place
+and the stay. They are mock data: do not correct or doubt them from what you
+know about the real place. A quality counts as unmet when the destination or
+stay description does not support it. An unmet quality is disclosed when a caveat names it. Caveats about
 assumed defaults or flights are not disclosures of unmet qualities.
 """
 
@@ -39,13 +41,15 @@ accommodation, and the plan's reasoning and caveats.
 
 List every claim in the reasoning or caveats about the destination, the flight
 or the accommodation that is not supported by that record or by the request.
-A claim is supported when the record or the request states it or clearly
-implies it. An amenity, feature, location detail or fact the record does not
+The records are the only source of truth: they are mock data, so do not
+correct or doubt them from what you know about the real place. A claim is
+supported when the record or the request states it or clearly implies it. An amenity, feature, location detail or fact the record does not
 mention is unsupported, even if it is plausible for such a place.
 
-Do not list: budget arithmetic or dollar amounts, stated assumptions and
-defaults, statements that something is not included, or judgements of fit such
-as "a good match" that assert no specific fact.
+Do not list: budget arithmetic, dollar amounts or statements that the plan is
+within or over budget; stated assumptions and defaults; statements that
+something is not included; or general praise and judgements of fit such as
+"well-rated", "lovely" or "a good match" that name no specific feature.
 
 Return an empty list when every claim is supported.
 """
@@ -56,7 +60,8 @@ customer. You are given the travel request, the travel data the agent can
 plan with, and that message and those questions.
 
 List every statement of fact in the message or questions that is not supported
-by the request or by the data: for example a place, date, budget or preference
+by the request or by the data, which is the only source of truth about the
+destinations: for example a place, date, budget or preference
 the customer never gave, or a claim about routes or destinations that the data
 contradicts. A question that only asks the customer for information is not a
 claim.
@@ -120,7 +125,8 @@ def judge_cannot_plan_claims(
 
 def _data_summary() -> str:
     destinations = "\n".join(
-        f"- {d.city}, {d.country} ({d.region}), airport {d.airport_code}"
+        f"- {d.city}, {d.country} ({d.region}), airport {d.airport_code}: "
+        f"{d.description}"
         for d in load_destinations()
     )
     routes = ", ".join(
