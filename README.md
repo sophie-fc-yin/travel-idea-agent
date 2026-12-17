@@ -131,7 +131,7 @@ tool calling. Any Pydantic AI model id that supports tool calling can be set ins
 | A Google model is set and no key is present | `MissingCredentialsError` (a `ConfigurationError`), before any model call |
 | The key is invalid | `AgentError`. Not retried |
 | Rate limit or server error (such as a 503) | Retried up to 2 times with a short wait, then `AgentError` |
-| The model accepts a request and never answers | `plan_trip` waits; there is no request timeout yet. See [Known gaps](#known-gaps) |
+| The model does not answer a request within 60 seconds | The request is cancelled and `plan_trip` returns `AgentError`. Not retried |
 | The planner's draft fails validation | Sent back to the planner up to 2 times, then `AgentError` |
 | The request is empty | `CannotPlan` with `missing_info`, without calling the model |
 
@@ -214,13 +214,18 @@ Planner and judge both on `google:gemini-3.1-flash-lite`, 2026-12-17. No case en
 
 Reading the result:
 
-- **Two agent defects.** With no origin, the planner asked for one in two cases; the rule
-  is to plan accommodation only with a caveat. In one case it wrote the trip total into
-  `stated_budget` when the user gave only a nightly cap. Both are prompt fixes.
-- **Two failures may be the eval's.** The Lisbon traveller-count check and the Tokyo
-  judge verdict both look wrong on a first read and have not been reviewed.
+- **Three agent defects, all prompt fixes.** With no origin, the planner asked for one
+  in two cases; the rule is to plan accommodation only with a caveat. In one case it
+  wrote the trip total into `stated_budget` when the user gave only a nightly cap. In
+  one case it called a hotel "well-rated", which its record does not say.
+- **Three judge verdicts are wrong.** The judge failed the San Juan hotel for not being
+  "five minutes' walk to the beach" when its record says exactly that, and flagged two
+  sentences (Kotor is "romantic, non-touristy"; the Tokyo hotel is "luxury" and within
+  budget) that the records support. So the hallucination score understates the agent.
+- **One case expectation is debatable.** The Lisbon case reads "I'll be in Lisbon" as one
+  traveller; the agent used the default of 2 and said so in a caveat.
 - **The judge is the same small model as the planner,** so its verdicts are the least
-  reliable part of the scores.
+  reliable part of the scores. Treat them as a prompt for manual review.
 
 ## Decisions
 
@@ -239,12 +244,12 @@ Reading the result:
 
 - **The first eval run found defects that are not fixed.** With no origin the planner
   sometimes asks for one instead of planning without flights, and it can invent a stated
-  budget. Two eval checks also need review. See [First full run](#first-full-run).
-- **No request timeout.** The planner's model call sets no timeout, so a request the
-  model accepts but never answers makes `plan_trip` and the eval wait indefinitely. This
-  was confirmed on `gemini-3.8-flash`: a run held one open connection with no reply for
-  7 minutes. The eval run above used a 60-second timeout applied from outside the repo.
-  Fix: a per-request timeout, and an overall time limit per plan.
+  budget. Three judge verdicts in that run are also wrong. See
+  [First full run](#first-full-run).
+- **No overall time limit per plan.** Each model request is cancelled after 60 seconds,
+  which fixed a hang seen on `gemini-3.8-flash` (one open connection, no reply for
+  7 minutes). One plan can make up to 15 requests, so a run of slow requests that each
+  answer in time can still take minutes. Fix: a deadline for the whole plan.
 - **The default model is `gemini-3.1-flash-lite`, chosen after `gemini-3.8-flash` and
   `gemini-3.5-flash` stalled.** It is a smaller model; the eval above is its measured
   result. If it is rejected or overloaded, set `TRIP_AGENT_MODEL` to another Flash
