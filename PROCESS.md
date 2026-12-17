@@ -84,9 +84,9 @@ The prompts below are quoted in full, exactly as sent, typos included. Text I pa
 >
 > The interaction with the agent itself should be just like a Python run of a function.  Is there anything else that you need from me? I have the Google API key, and I just need to add it once you start building. Is the artifact updated?
 
-- **What I was trying to do:** The brief asks for graceful handling, and my first framework left it vague because I hadn't thought it through. Here I specified exactly where each case belongs and how it should be handled.
-- **What the tool gave back:** Its review had pointed out that a silent degrade hides a dropped requirement and that my budget rule contradicted itself. After this reply it wrote the spec with my decisions in it and four open questions.
-- **What I kept, changed, or threw away, and why:** I decided that flags and degrades both end in the caveats, and that the budget is strict unless the user says it is flexible.
+- **What I was trying to do:** Spell out the graceful handling the brief asks for, which my first framework had left vague.
+- **What the tool gave back:** A spec with my decisions in it and four open questions.
+- **What I kept, changed, or threw away, and why:** Flags and degrades both end in the caveats, so nothing the agent drops is hidden.
 
 ### 3. List, not search
 
@@ -98,9 +98,9 @@ Follow-up, two prompts later:
 
 > In addition, the planner should be able to identify this is the same way everybody else spells Tokyo and make sure that it's not case-sensitive to the search flights search. It can also handle a flight/airport search as well, so that we know where it's coming from and going to. In the case that it's not standard, then maybe try to list the destinations and then try to use LLM fuzzy match (instead of building a separate one) to find which destination it is actually referring to.
 
-- **What I was trying to do:** I had pictured accommodation as a single search result and forgot, because the examples are so simple, that one city has several stays, each with its own description and price. I wanted to confirm the tool lists every option for a destination so the planner can choose, and doesn't just match and return the first one.
-- **What the tool gave back:** Confirmation that it already returned every stay for a destination ID with its description and price, with an optional price cap and no text search. It renamed the tool from `search_accommodations` to `list_accommodations` because "search" was misleading.
-- **What I kept, changed, or threw away, and why:** I kept the rename and the list behaviour. In the follow-up I had the planner match spellings like "Tokio" itself from the listed places, so no separate fuzzy-matching code was built.
+- **What I was trying to do:** Confirm the tool lists every stay in a destination for the planner to choose from, since I had forgotten one city has several options with their own descriptions and prices.
+- **What the tool gave back:** Confirmation that it already did, and a rename from `search_accommodations` to `list_accommodations`.
+- **What I kept, changed, or threw away, and why:** I kept the rename, because the name should say what the tool does.
 
 ### 4. Hallucination eval
 
