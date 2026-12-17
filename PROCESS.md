@@ -144,9 +144,9 @@ Three prompts, in order, after the first full eval run passed every check on 1 o
 
 > Why is there a hallucinated budget? This makes no sense. Is stated budget kind of a required field? If it is, it needs to be an optional field. This thing: if the reasoning is well rated, that's fine. I don't think that goes against what people are looking for. Okay, maybe we change the default to one traveler by default instead of two. Can we change that? I don't see a problem with the Tokyo one. Can we get the changes moving for now, and then we can talk about the rest of the details?
 
-- **What I was trying to do:** _TODO_
-- **What the tool gave back:** _TODO_
-- **What I kept, changed, or threw away, and why:** _TODO_
+- **What I was trying to do:** Read at least one full eval run closely, failure by failure, since the delays meant I couldn't get as many runs through as I wanted.
+- **What the tool gave back:** Each failure with the request, the agent's own text and the judge's verdict, which showed a field the model was forced to fill, missing model settings, and a judge that was often wrong.
+- **What I kept, changed, or threw away, and why:** I kept the fixes for what I spotted, the forced field and the model settings among them, and they worked on the rerun; the judge still needs work I didn't have time for.
 
 ## Reflection
 
