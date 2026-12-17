@@ -9,9 +9,9 @@ Built with [Pydantic AI](https://ai.pydantic.dev/) on Gemini Flash, over mock tr
 - The brief: [`docs/ASSIGNMENT.md`](docs/ASSIGNMENT.md)
 - Process notes and transcripts: `PROCESS.md` (added separately)
 
-> **Status.** The unit tests pass against a scripted stand-in model. A full run against
-> Gemini has not completed yet: one real call returned a 503 "high demand" from
-> `gemini-3.8-flash`, and two longer runs stalled. See [Known gaps](#known-gaps).
+> **Status.** The agent and the eval run end to end on `gemini-3.1-flash-lite`. The first
+> full eval passed every check on 1 of 7 cases and found two prompt defects that are not
+> fixed yet. See [Eval](#eval) and [Known gaps](#known-gaps).
 
 ## Setup
 
@@ -130,7 +130,8 @@ tool calling. Any Pydantic AI model id that supports tool calling can be set ins
 | `TRIP_AGENT_MODEL` is not set | `ConfigurationError` naming the variable, before any model call |
 | A Google model is set and no key is present | `MissingCredentialsError` (a `ConfigurationError`), before any model call |
 | The key is invalid | `AgentError`. Not retried |
-| Rate limit, timeout or server error | Retried up to 2 times with a short wait, then `AgentError` |
+| Rate limit or server error (such as a 503) | Retried up to 2 times with a short wait, then `AgentError` |
+| The model accepts a request and never answers | `plan_trip` waits; there is no request timeout yet. See [Known gaps](#known-gaps) |
 | The planner's draft fails validation | Sent back to the planner up to 2 times, then `AgentError` |
 | The request is empty | `CannotPlan` with `missing_info`, without calling the model |
 
@@ -172,7 +173,6 @@ Assumptions, each stated as a caveat when it applies:
 
 ## Eval
 
-> No report is committed yet because no full run against Gemini has completed.
 
 ```bash
 uv run python -m eval.run                 # all seven cases, writes eval/report.md
@@ -191,6 +191,37 @@ dimensions:
 
 The judge model is `TRIP_AGENT_JUDGE_MODEL`, falling back to `TRIP_AGENT_MODEL`.
 
+### First full run
+
+Planner and judge both on `google:gemini-3.1-flash-lite`, 2026-12-17. No case ended in
+`AgentError`. The generated `eval/report.md` from this run is not committed yet.
+
+| Dimension | Checks passed | Score |
+| --- | --- | --- |
+| Follow-through | 32/35 | 91% |
+| Budget | 7/7 | 100% |
+| Hallucination | 25/30 | 83% |
+
+| Case | Expected | Got | What failed |
+| --- | --- | --- | --- |
+| `beach_week_from_jfk` | plan | plan (San Juan, $1,935) | Judge: a requested quality was dropped without a caveat, and one claim about the stay is not in its record |
+| `europe_long_weekend_from_sfo` | plan | plan | The plan records a strict total budget; the request gave only a nightly cap |
+| `family_spring_break_pool` | plan | cannot plan | Asked for an origin instead of planning without flights |
+| `anniversary_not_santorini` | plan | cannot plan | Asked for an origin; judge also flagged its message |
+| `lisbon_wedding_add_on` | plan | plan | Traveller-count check failed on a plan that used the default of 2 |
+| `tokyo_excluding_flights` | plan | plan | Judge flagged one sentence as unsupported |
+| `cheap` | cannot plan | cannot plan | None |
+
+Reading the result:
+
+- **Two agent defects.** With no origin, the planner asked for one in two cases; the rule
+  is to plan accommodation only with a caveat. In one case it wrote the trip total into
+  `stated_budget` when the user gave only a nightly cap. Both are prompt fixes.
+- **Two failures may be the eval's.** The Lisbon traveller-count check and the Tokyo
+  judge verdict both look wrong on a first read and have not been reviewed.
+- **The judge is the same small model as the planner,** so its verdicts are the least
+  reliable part of the scores.
+
 ## Decisions
 
 | Decision | Why |
@@ -206,15 +237,17 @@ The judge model is `TRIP_AGENT_JUDGE_MODEL`, falling back to `TRIP_AGENT_MODEL`.
 
 ## Known gaps
 
-- **No completed run against Gemini.** One real call ended in `AgentError` after a 503
-  from the model; two longer runs produced no output and were stopped. There is no eval
-  report yet.
-- **No request timeout.** The planner's model call sets no timeout, so a stalled request
-  can make `plan_trip` wait indefinitely. This is the likely cause of the stalled runs,
-  but it is unconfirmed. Fix: a per-request timeout and an overall time limit.
+- **The first eval run found defects that are not fixed.** With no origin the planner
+  sometimes asks for one instead of planning without flights, and it can invent a stated
+  budget. Two eval checks also need review. See [First full run](#first-full-run).
+- **No request timeout.** The planner's model call sets no timeout, so a request the
+  model accepts but never answers makes `plan_trip` and the eval wait indefinitely. This
+  was confirmed on `gemini-3.8-flash`: a run held one open connection with no reply for
+  7 minutes. The eval run above used a 60-second timeout applied from outside the repo.
+  Fix: a per-request timeout, and an overall time limit per plan.
 - **The default model is `gemini-3.1-flash-lite`, chosen after `gemini-3.8-flash` and
-  `gemini-3.5-flash` stalled.** It is a smaller model, so tool calling may be less
-  reliable. If it is rejected or overloaded, set `TRIP_AGENT_MODEL` to another Flash
+  `gemini-3.5-flash` stalled.** It is a smaller model; the eval above is its measured
+  result. If it is rejected or overloaded, set `TRIP_AGENT_MODEL` to another Flash
   model.
 - **A strict budget that never validates ends in `AgentError`,** not
   `budget_infeasible`, when the planner keeps returning over-budget drafts.
