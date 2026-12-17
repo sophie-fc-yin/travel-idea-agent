@@ -107,3 +107,20 @@ def test_estimate_budget_rejects_unknown_ids_and_non_positive_counts():
         )
     with pytest.raises(ValueError):
         estimate_budget("acc_san_juan_casa_sol", nights=0, travellers=2)
+
+
+def test_a_negative_price_cap_is_read_as_a_sign_typo():
+    assert search_flights("JFK", "HND", max_price=-500).flights == []
+    assert search_flights("Porto", "Lisbon", max_price=-10_000) == search_flights(
+        "Porto", "Lisbon", max_price=10_000
+    )
+    assert list_accommodations(
+        "dest_san_juan", max_price_per_night=-200
+    ) == list_accommodations("dest_san_juan", max_price_per_night=200)
+
+
+def test_a_zero_price_cap_is_rejected():
+    with pytest.raises(ValueError):
+        search_flights("JFK", "HND", max_price=0)
+    with pytest.raises(ValueError):
+        list_accommodations("dest_san_juan", max_price_per_night=0)

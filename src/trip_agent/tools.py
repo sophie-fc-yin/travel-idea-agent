@@ -77,8 +77,10 @@ def search_flights(
     Args:
         origin: Airport code or city the trip starts from.
         destination: Airport code or city the trip goes to.
-        max_price: Highest one-way price per person, in USD.
+        max_price: Highest one-way price per person, in USD. A negative
+            value is read as a sign typo and treated as positive.
     """
+    max_price = _normalise_price_cap(max_price, "max_price")
     origin_code = _resolve_airport_code(origin)
     destination_code = _resolve_airport_code(destination)
 
@@ -111,8 +113,12 @@ def list_accommodations(
 
     Args:
         destination_id: ID returned by list_destinations.
-        max_price_per_night: Highest price per room per night, in USD.
+        max_price_per_night: Highest price per room per night, in USD. A
+            negative value is read as a sign typo and treated as positive.
     """
+    max_price_per_night = _normalise_price_cap(
+        max_price_per_night, "max_price_per_night"
+    )
     find_destination(destination_id)
     return [
         accommodation
@@ -196,6 +202,15 @@ def _find_by_id[RecordT: (Destination, Flight, Accommodation)](
 
 def _matches(value: str, wanted: str | None) -> bool:
     return wanted is None or value.casefold() == wanted.strip().casefold()
+
+
+def _normalise_price_cap(cap: float | None, name: str) -> float | None:
+    """Read a negative cap as a sign typo; reject zero, which can match nothing."""
+    if cap is None:
+        return None
+    if cap == 0:
+        raise ValueError(f"{name} must be greater than 0.")
+    return abs(cap)
 
 
 def _resolve_airport_code(place: str) -> str | None:
