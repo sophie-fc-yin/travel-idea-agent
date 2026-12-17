@@ -39,17 +39,24 @@ uv run pytest
 
 ## Using the agent
 
-There is no CLI or UI. The agent is one Python function.
+The agent is one Python function, `plan_trip`, with a thin CLI wrapper around it.
 
 From the shell:
 
 ```bash
-uv run python -c '
-from trip_agent import plan_trip
-result = plan_trip("Relaxing beach week in February under $2000 for two, leaving from JFK. Want a nice hotel.")
-print(result.model_dump_json(indent=2))
-'
+uv run trip-agent "Relaxing beach week in February under \$2000 for two, leaving from JFK. Want a nice hotel."
+echo "Cheap." | uv run trip-agent          # the request can also come from stdin
+uv run python -m trip_agent "Cheap."       # same thing, without the console script
 ```
+
+The CLI prints the result as JSON on stdout and has no flags; the model comes from
+`TRIP_AGENT_MODEL`.
+
+| Outcome | stdout | Exit code |
+| --- | --- | --- |
+| `TripPlan` or `CannotPlan` | JSON result | 0 |
+| `AgentError` | JSON result | 1 |
+| Missing model setting or API key | Nothing; the message goes to stderr | 2 |
 
 From Python:
 
@@ -165,9 +172,7 @@ Assumptions, each stated as a caveat when it applies:
 
 ## Eval
 
-> The harness is in [PR 5](https://github.com/sophie-fc-yin/travel-idea-agent/pull/5).
-> The commands below work once it is merged. No report is committed yet because no run
-> against Gemini has completed.
+> No report is committed yet because no full run against Gemini has completed.
 
 ```bash
 uv run python -m eval.run                 # all seven cases, writes eval/report.md
@@ -219,13 +224,14 @@ The judge model is `TRIP_AGENT_JUDGE_MODEL`, falling back to `TRIP_AGENT_MODEL`.
   them.
 
 Cut on purpose: multi-destination trips, connecting flights, date-specific prices,
-similarity search for place names, a CLI or UI, multi-turn conversation, persistence.
+similarity search for place names, a UI, CLI flags, multi-turn conversation, persistence.
 
 ## Layout
 
 ```
 src/trip_agent/
   __init__.py       exports plan_trip
+  cli.py            the trip-agent command (also python -m trip_agent)
   planner.py        the agent, its prompt, plan_trip, retries
   plan_builder.py   validates a draft and builds the TripPlan in code
   tools.py          the four tools as plain functions
@@ -233,6 +239,7 @@ src/trip_agent/
   mock_data.py      loads and validates the JSON
   config.py         model and key settings
   data/             destinations, airports, flights, accommodations (JSON)
+eval/               the eval harness: cases, scoring, judges, report
 tests/              unit tests, no network or key needed
 docs/ASSIGNMENT.md  the brief
 ```
