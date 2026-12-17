@@ -28,7 +28,7 @@ Then put a Google AI Studio key in `.env` (free tier: <https://aistudio.google.c
 
 ```
 GOOGLE_API_KEY=<your key>
-TRIP_AGENT_MODEL=google:gemini-3.5-flash
+TRIP_AGENT_MODEL=google:gemini-3.1-flash-lite
 ```
 
 Check the install. This needs no key:
@@ -212,9 +212,10 @@ The judge model is `TRIP_AGENT_JUDGE_MODEL`, falling back to `TRIP_AGENT_MODEL`.
 - **No request timeout.** The planner's model call sets no timeout, so a stalled request
   can make `plan_trip` wait indefinitely. This is the likely cause of the stalled runs,
   but it is unconfirmed. Fix: a per-request timeout and an overall time limit.
-- **The default model is `gemini-3.5-flash`, chosen after `gemini-3.8-flash` returned
-  503s and stalled.** It has not been run through the agent yet. If it is rejected or
-  overloaded, set `TRIP_AGENT_MODEL` to another Flash model.
+- **The default model is `gemini-3.1-flash-lite`, chosen after `gemini-3.8-flash` and
+  `gemini-3.5-flash` stalled.** It is a smaller model, so tool calling may be less
+  reliable. If it is rejected or overloaded, set `TRIP_AGENT_MODEL` to another Flash
+  model.
 - **A strict budget that never validates ends in `AgentError`,** not
   `budget_infeasible`, when the planner keeps returning over-budget drafts.
 - **The missing-key check covers Google models only.** Another provider's missing key
