@@ -163,7 +163,7 @@ I stayed in tight control of the requirements and let the agent drive how each p
 I review a lot by hand, but not every line. I skim for the things everything else depends on.
 
 - **Read closely:** the data models, since everything is built on them; the mock data, to check it covers the brief's examples, because otherwise tests fail for reasons that are hard to debug later; the budget calculation; and the fallback logic for default assumptions.
-- **Skimmed:** most of the rest.
+- **Skimmed:** most of the rest. By skimming I mean picking out the key points, not reading every line: does the eval include the checks I asked for, is it asking the right questions, and what are the important bullet points in the judge prompt.
 - **Shipped without a full read:** the CLI wrapper and the README. They looked right and I merged them, because they are low risk, easy to change and don't affect the agent's logic.
 
 ### What I'd do differently next time
