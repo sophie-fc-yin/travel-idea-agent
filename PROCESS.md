@@ -128,9 +128,9 @@ Then, after the cause was confirmed:
 
 > Looking at PR 3, I think we should also add checks on invalid values of budget as well. And most likely, it's due to a typo, so we're going to make the assumption that it's a typo if it's a negative cash amount.
 
-- **What I was trying to do:** _TODO_
-- **What the tool gave back:** _TODO_
-- **What I kept, changed, or threw away, and why:** _TODO_
+- **What I was trying to do:** Handle a negative budget as a typo instead of an error, which occurred to me while reading a test in the tools PR.
+- **What the tool gave back:** Negative price caps in the tools are read as positive, and a negative stated budget is corrected with a caveat.
+- **What I kept, changed, or threw away, and why:** I kept it, because a negative amount makes no sense as a budget and is far more likely a slip than something to reject.
 
 ### 7. Eval triage, then the hallucinated budget
 
