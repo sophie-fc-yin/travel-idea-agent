@@ -53,18 +53,9 @@ The prompts below are quoted in full, exactly as sent, typos included. Text I pa
 >
 > I want you to go over everything I've said and review it against the instructions I've been given. If you think there are specific things which should be included or excluded, then we need to talk about it over, and you must provide a reason.
 
-- **What I was trying to do:** Get a framework in place before writing any code: the output types, the tools, the mock data and the orchestration. I expected some decisions to change as each part got built, but I wanted a foundation to iterate on instead of working from nothing. I also asked for a review of my design against the brief, with a reason for anything it wanted added or removed.
-- **What the tool gave back:** A 12-point review in chat: five changes, three cuts and four gaps, each with a reason, plus a note that Pydantic AI means Python where the brief leans towards TypeScript. The spec artifact came one turn later, after I had answered the review.
-- **What I kept, changed, or threw away, and why:**
-  - **Kept: degrades and flags both end in the caveats.** I had said a degrade didn't need a flag. The review argued a dropped quality should always be visible, and I agreed, with caveats as a list of strings.
-  - **Kept: budget is strict unless the user says it is flexible or asks to be flagged.** This resolved a contradiction in my own prompt.
-  - **Kept: sums are computed in code from IDs.** The LLM should not be calculating a sum.
-  - **Kept: defaults for trip length and travellers, and warm months per destination.** Any assumption the agent makes has to show up in the caveats, and warm weather is something people specifically ask for.
-  - **Changed: multi-destination trips were cut,** on the condition that the Lisbon example is really one add-on destination and not two.
-  - **Changed: no similarity search for now.** The planner picks from the listed descriptions first; similarity search is the fallback if that isn't good enough.
-  - **Threw away: a third eval dimension for outcome correctness.** Follow-through already checks whether the agent did the right thing, and feasibility belongs in the budget check.
-  - **Threw away: tags in place of an LLM judge.** I wanted a judge in the eval to decide whether the stay and destination fit the qualities asked for.
-  - **Threw away: eval cases beyond the brief's seven,** to keep the scope small for now.
+- **What I was trying to do:** Put a framework in place that I could work from and iterate on.
+- **What the tool gave back:** Suggestions, the places where my design was lacking, and recommendations.
+- **What I kept, changed, or threw away, and why:** I kept some and rejected others, either to keep priorities and complexity down or because the model had misread my context.
 
 ### 2. Reply to the review
 
