@@ -120,9 +120,9 @@ Then, after the cause was confirmed:
 
 > let's do a fix for this kind of gemini timeout at 60s so we don't wait for the 25 min and just get a failure error instead
 
-- **What I was trying to do:** _TODO_
-- **What the tool gave back:** _TODO_
-- **What I kept, changed, or threw away, and why:** _TODO_
+- **What I was trying to do:** Get a failure instead of an endless wait, after my background eval and my own terminal run both hung far longer than a Flash call should, which is the kind of stall that also happens in production.
+- **What the tool gave back:** A 60-second deadline on each model request that returns an error, on top of the retries we already had for rate limits and server errors.
+- **What I kept, changed, or threw away, and why:** I kept 60 seconds, because after a successful run on 3.1 Flash-Lite a normal request finishes well inside it.
 
 ### 6. Negative budget
 
