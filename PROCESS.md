@@ -84,9 +84,9 @@ The prompts below are quoted in full, exactly as sent, typos included. Text I pa
 >
 > The interaction with the agent itself should be just like a Python run of a function.  Is there anything else that you need from me? I have the Google API key, and I just need to add it once you start building. Is the artifact updated?
 
-- **What I was trying to do:** _TODO_
-- **What the tool gave back:** _TODO_
-- **What I kept, changed, or threw away, and why:** _TODO_
+- **What I was trying to do:** The brief asks for graceful handling, and my first framework left it vague because I hadn't thought it through. Here I specified exactly where each case belongs and how it should be handled.
+- **What the tool gave back:** Its review had pointed out that a silent degrade hides a dropped requirement and that my budget rule contradicted itself. After this reply it wrote the spec with my decisions in it and four open questions.
+- **What I kept, changed, or threw away, and why:** I decided that flags and degrades both end in the caveats, and that the budget is strict unless the user says it is flexible.
 
 ### 3. List, not search
 
