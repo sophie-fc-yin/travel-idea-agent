@@ -106,9 +106,9 @@ Follow-up, two prompts later:
 
 > I think I want to add one more eval: the detection of hallucinations, because it could be following instructions, but it could be hallucinating. Let's add one more to the eval. Can you update the plan for this? Update the artifact plan for this? And I have a subtask running the eval part. Can you also communicate with that subtask to add the hallucinations detection?
 
-- **What I was trying to do:** _TODO_
-- **What the tool gave back:** _TODO_
-- **What I kept, changed, or threw away, and why:** _TODO_
+- **What I was trying to do:** Catch what follow-through can't: a plan can follow every instruction and still invent an origin or a traveller count to make itself fit.
+- **What the tool gave back:** Four checks on what the model writes itself, two in code and two by LLM judge.
+- **What I kept, changed, or threw away, and why:** I kept all four, because they caught the problems that came from assumptions I had made, such as the invented budget and the traveller count.
 
 ### 5. Gemini timeout
 
