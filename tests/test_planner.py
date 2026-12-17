@@ -4,6 +4,8 @@ These cover the wiring around the model (tools, validation, retries, errors).
 Whether a real model plans well is the eval's job, not these tests'.
 """
 
+import asyncio
+
 import pytest
 from pydantic_ai.exceptions import ModelAuthenticationError, ModelRateLimitError
 from pydantic_ai.messages import ModelMessage, ModelResponse, ToolCallPart
@@ -165,3 +167,21 @@ def test_a_missing_model_setting_raises_before_any_model_call(monkeypatch):
 
     with pytest.raises(ConfigurationError, match="TRIP_AGENT_MODEL"):
         plan_trip("Beach week from JFK.")
+
+
+def test_a_model_request_that_stalls_is_an_agent_error_and_is_not_retried(monkeypatch):
+    monkeypatch.setattr(
+        planner, "MODEL_SETTINGS", planner.ModelSettings(request_timeout=0.05)
+    )
+    requests_made = 0
+
+    async def never_answers(messages: list[ModelMessage], info: AgentInfo):
+        nonlocal requests_made
+        requests_made += 1
+        await asyncio.sleep(30)
+
+    result = plan_trip("Beach week from JFK.", model=FunctionModel(never_answers))
+
+    assert isinstance(result, AgentError)
+    assert "ModelRequestTimeout" in result.message
+    assert requests_made == 1

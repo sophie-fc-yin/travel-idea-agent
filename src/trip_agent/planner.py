@@ -20,6 +20,7 @@ from pydantic_ai.exceptions import (
     ModelUnavailableError,
 )
 from pydantic_ai.models import Model
+from pydantic_ai.settings import ModelSettings
 from pydantic_ai.usage import UsageLimits
 
 from trip_agent import tools
@@ -88,12 +89,18 @@ MAX_MODEL_REQUESTS = 15
 MAX_TRANSIENT_RETRIES = 2
 RETRY_WAIT_SECONDS = 2.0
 
+# One model request may take this long before it is cancelled. Without it, a
+# request the provider accepts but never answers blocks `plan_trip` forever.
+MODEL_REQUEST_TIMEOUT_SECONDS = 60.0
+MODEL_SETTINGS = ModelSettings(request_timeout=MODEL_REQUEST_TIMEOUT_SECONDS)
+
+# Failures that are quick to hit again, so retrying is cheap. A timed-out
+# request is left out: each retry could cost another full timeout.
 _TRANSIENT_ERRORS = (
     ModelRateLimitError,
     ModelServerError,
     ModelUnavailableError,
     ModelConnectionError,
-    ModelRequestTimeout,
 )
 
 
@@ -160,6 +167,7 @@ def plan_trip(
             run = planner.run_sync(
                 request,
                 model=model,
+                model_settings=MODEL_SETTINGS,
                 usage_limits=UsageLimits(request_limit=MAX_MODEL_REQUESTS),
             )
             break
@@ -176,7 +184,9 @@ def plan_trip(
 
 
 def _is_transient(error: AgentRunError) -> bool:
-    """True for failures worth retrying: rate limits, timeouts, server errors."""
+    """True for failures worth retrying: rate limits and server errors."""
+    if isinstance(error, ModelRequestTimeout):
+        return False
     if isinstance(error, _TRANSIENT_ERRORS):
         return True
     if isinstance(error, ModelHTTPError):

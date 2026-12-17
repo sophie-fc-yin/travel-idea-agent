@@ -16,6 +16,7 @@ from eval.hallucination import UnsupportedClaims
 from eval.scoring import JudgeVerdict
 from trip_agent.mock_data import load_destinations, load_flights
 from trip_agent.models import CannotPlan, TripPlan
+from trip_agent.planner import MODEL_SETTINGS
 
 FIT_JUDGE_INSTRUCTIONS = """\
 You review one trip plan against the travel request it answers. Judge only the
@@ -75,7 +76,7 @@ def judge_fit(request: str, plan: TripPlan, model: Model | str) -> JudgeVerdict:
         f"Accommodation: {stay.name}\n{stay.description}\n\n"
         f"Caveats:\n{_bullets(plan.caveats)}"
     )
-    return judge.run_sync(prompt).output
+    return judge.run_sync(prompt, model_settings=MODEL_SETTINGS).output
 
 
 def judge_plan_claims(
@@ -96,7 +97,7 @@ def judge_plan_claims(
         f"Reasoning:\n{plan.reasoning}\n\n"
         f"Caveats:\n{_bullets(plan.caveats)}"
     )
-    return judge.run_sync(prompt).output
+    return judge.run_sync(prompt, model_settings=MODEL_SETTINGS).output
 
 
 def judge_cannot_plan_claims(
@@ -114,7 +115,7 @@ def judge_cannot_plan_claims(
         f"Message:\n{result.message}\n\n"
         f"Questions:\n{_bullets(result.questions)}"
     )
-    return judge.run_sync(prompt).output
+    return judge.run_sync(prompt, model_settings=MODEL_SETTINGS).output
 
 
 def _data_summary() -> str:
