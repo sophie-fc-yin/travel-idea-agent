@@ -183,4 +183,12 @@ I review a lot by hand, but not every line. I skim for the things everything els
 
 ## Summary
 
-_TODO_
+I built a single-turn trip idea agent in Python with Pydantic AI on Gemini 3.1 Flash-Lite. One planner agent calls four tools over mock data and returns a plan, a cannot-plan result with questions, or an agent error. The model only picks IDs; code fills in names and prices and computes the budget.
+
+I planned first, had Claude review the plan against the brief, and then built it as small draft PRs that I reviewed and merged one at a time.
+
+The eval runs the brief's seven examples on three dimensions. The first run found real defects: the agent asked for an origin instead of planning without flights, and it invented a stated budget. After the fixes, the second run scored 98% on follow-through, 100% on budget and 82% on hallucination, and every remaining failure was an LLM-judge verdict, most of which I think are wrong.
+
+I went over the two-hour budget. Most of the overrun went to Gemini requests that hung, which led to the 60-second timeout and the switch of model.
+
+The main gaps are the judge, which needs more work than I had time for, and the lack of an overall time limit per plan.
