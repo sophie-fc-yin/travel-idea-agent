@@ -20,6 +20,25 @@ NO_FLIGHTS_CAVEAT = (
 )
 
 
+def correct_budget_sign(draft: PlanDraft) -> PlanDraft:
+    """Read a negative stated budget as a sign typo, and say so in the caveats."""
+    stated = draft.stated_budget
+    if stated is None or stated.limit_usd >= 0:
+        return draft
+
+    limit_usd = abs(stated.limit_usd)
+    return draft.model_copy(
+        update={
+            "stated_budget": stated.model_copy(update={"limit_usd": limit_usd}),
+            "caveats": [
+                *draft.caveats,
+                f"The stated budget was negative, so it was read as a typo for "
+                f"${limit_usd:,.0f}.",
+            ],
+        }
+    )
+
+
 def find_draft_problems(draft: PlanDraft) -> list[str]:
     """Return what is wrong with a draft, worded for the planner to act on.
 

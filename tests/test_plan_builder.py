@@ -2,6 +2,7 @@ from trip_agent.models import PlanDraft, StatedBudget
 from trip_agent.plan_builder import (
     NO_FLIGHTS_CAVEAT,
     build_trip_plan,
+    correct_budget_sign,
     find_draft_problems,
 )
 
@@ -93,3 +94,20 @@ def test_a_plan_without_an_origin_has_no_flight_and_says_so():
     assert plan.flight is None and plan.origin is None
     assert plan.budget.flights_usd == 0
     assert NO_FLIGHTS_CAVEAT in plan.caveats
+
+
+def test_a_negative_stated_budget_is_read_as_a_sign_typo_with_a_caveat():
+    corrected = correct_budget_sign(
+        make_draft(stated_budget=StatedBudget(limit_usd=-2000))
+    )
+
+    assert corrected.stated_budget.limit_usd == 2000
+    assert "read as a typo for $2,000" in corrected.caveats[-1]
+    assert find_draft_problems(corrected) == []
+
+
+def test_a_positive_or_missing_budget_is_left_alone():
+    with_budget = make_draft(stated_budget=StatedBudget(limit_usd=2000))
+
+    assert correct_budget_sign(with_budget) is with_budget
+    assert correct_budget_sign(make_draft()).caveats == []

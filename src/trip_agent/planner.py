@@ -25,7 +25,11 @@ from pydantic_ai.usage import UsageLimits
 from trip_agent import tools
 from trip_agent.config import load_settings
 from trip_agent.models import AgentError, CannotPlan, PlanDraft, TripPlan
-from trip_agent.plan_builder import build_trip_plan, find_draft_problems
+from trip_agent.plan_builder import (
+    build_trip_plan,
+    correct_budget_sign,
+    find_draft_problems,
+)
 
 PLANNER_INSTRUCTIONS = """\
 You plan one trip from one travel request. You can only use places, flights and
@@ -122,6 +126,7 @@ planner = Agent(
 @planner.output_validator
 def _reject_invalid_draft(output: PlanDraft | CannotPlan) -> PlanDraft | CannotPlan:
     if isinstance(output, PlanDraft):
+        output = correct_budget_sign(output)
         problems = find_draft_problems(output)
         if problems:
             raise ModelRetry(" ".join(problems))
