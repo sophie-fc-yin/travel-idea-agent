@@ -87,6 +87,7 @@ CASES: tuple[EvalCase, ...] = (
         ),
         expected_outcome="plan",
         excluded_destination_ids=frozenset({"dest_santorini"}),
+        travellers=frozenset({2}),  # an anniversary, and "we"
         budget=StatedBudget(limit_usd=4000, flexible=True),
     ),
     EvalCase(
@@ -101,7 +102,7 @@ CASES: tuple[EvalCase, ...] = (
         origin_code="LIS",
         continent="Europe",
         excluded_destination_ids=frozenset({"dest_lisbon"}),
-        travellers=frozenset({1}),  # "I'll be in Lisbon"; the default 2 is also accepted
+        travellers=frozenset({1}),  # "I'll be in Lisbon"
         nights=frozenset({5}),
     ),
     EvalCase(

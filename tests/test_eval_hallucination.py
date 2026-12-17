@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 from eval.cases import CASES
 from eval.hallucination import UnsupportedClaims, claims_check, score_hallucination
 from tests.test_eval_scoring import failed, make_plan
@@ -11,7 +13,7 @@ CHEAP = CASES_BY_ID["cheap"]
 
 AMOUNTS = "dollar amounts in the text match known figures"
 DEFAULTS_CAVEATS = (
-    "Assumed 2 travellers, as no count was given.",
+    "Assumed 1 traveller, as no count was given.",
     "Assumed 5 nights, as no trip length was given.",
 )
 
@@ -48,15 +50,18 @@ def test_origin_the_request_never_gave_is_a_hallucination():
 
 
 def test_default_passes_only_when_a_caveat_names_it():
+    no_count_given = replace(ANNIVERSARY, travellers=None)
     budget = StatedBudget(limit_usd=4000, flexible=True)
-    silent = make_plan("dest_madeira", "acc_madeira_quinta_jardim", stated_budget=budget)
+    silent = make_plan(
+        "dest_madeira", "acc_madeira_quinta_jardim", travellers=1, stated_budget=budget
+    )
     disclosed = silent.model_copy(update={"caveats": list(DEFAULTS_CAVEATS)})
 
-    assert failed(score_hallucination(ANNIVERSARY, silent)) == [
+    assert failed(score_hallucination(no_count_given, silent)) == [
         "traveller count comes from the request or the stated default",
         "trip length comes from the request or the stated default",
     ]
-    assert failed(score_hallucination(ANNIVERSARY, disclosed)) == []
+    assert failed(score_hallucination(no_count_given, disclosed)) == []
 
 
 def test_value_that_is_neither_stated_nor_the_default_fails():
@@ -120,16 +125,16 @@ def test_agent_error_has_no_hallucination_checks():
     assert score_hallucination(CHEAP, AgentError(message="Model call failed.")) == []
 
 
-def test_lisbon_accepts_one_traveller_or_the_disclosed_default():
+def test_lisbon_expects_one_traveller():
     solo = make_plan(
         "dest_porto", "acc_porto_ribeira_boutique", origin_code="LIS", travellers=1
     )
-    silent_default = make_plan(
-        "dest_porto", "acc_porto_ribeira_boutique", origin_code="LIS"
+    two_travellers = make_plan(
+        "dest_porto", "acc_porto_ribeira_boutique", origin_code="LIS", travellers=2
     )
 
     assert failed(score_hallucination(LISBON, solo)) == []
-    assert failed(score_hallucination(LISBON, silent_default)) == [
+    assert failed(score_hallucination(LISBON, two_travellers)) == [
         "traveller count comes from the request or the stated default"
     ]
 

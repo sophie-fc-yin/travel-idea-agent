@@ -93,7 +93,7 @@ Every result is a Pydantic model with an `outcome` field (`plan`, `cannot_plan` 
 | --- | --- |
 | `destination` | The chosen destination record (city, country, region, description) |
 | `origin` | The origin airport, or `null` if the request gave none |
-| `travellers`, `nights` | As stated, or the defaults (2 travellers, 5 nights) |
+| `travellers`, `nights` | As stated, or the defaults (1 traveller, 5 nights) |
 | `flight` | The direct flight used, or `null` when there is no origin |
 | `accommodation` | The chosen stay, with its price per room per night |
 | `budget` | `flights_usd`, `accommodation_usd`, `total_usd`, computed in code |
@@ -166,7 +166,7 @@ Rules the agent follows:
 Assumptions, each stated as a caveat when it applies:
 
 - Prices are US dollars and do not vary by date.
-- 2 travellers and 5 nights when not stated.
+- 1 traveller and 5 nights when not stated.
 - One room holds two people; larger groups pay for extra rooms.
 - Flights are direct only, and the return costs the same as the outbound.
 - A negative money amount is read as a sign typo and treated as positive.

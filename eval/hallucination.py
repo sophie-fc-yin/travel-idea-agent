@@ -21,7 +21,7 @@ from eval.scoring import Check, PlanResult
 from trip_agent.models import AgentError, CannotPlan, StatedBudget, TripPlan
 
 # The agent's documented defaults, which must be named in a caveat when used.
-DEFAULT_TRAVELLERS = 2
+DEFAULT_TRAVELLERS = 1
 DEFAULT_NIGHTS = 5
 TRAVELLER_WORDS = ("traveller", "traveler", "people", "adult", "guest", "person")
 TRIP_LENGTH_WORDS = ("night", "day", "length", "duration")

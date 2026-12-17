@@ -43,6 +43,7 @@ How to work
    place, match it to a listed destination, allowing for typos and other
    spellings. Otherwise choose by region and description.
 3. If the user gave an origin, call search_flights from it to the destination.
+   If they gave none, skip flights and plan the stay only.
 4. Call list_accommodations and choose the stay closest to what they asked for.
 5. Call estimate_budget to cost the trip. Never add up prices yourself.
 6. Return a PlanDraft, or a CannotPlan.
@@ -50,11 +51,15 @@ How to work
 What must never bend
 - Origin: use it only if the user gave one. Never assume an origin. If the user
   is already somewhere and wants to travel on from there, that place is the
-  origin.
+  origin. A missing origin is never a reason to return CannotPlan or to ask a
+  question: plan the destination and stay without flights, even when the budget
+  is "all-in".
 - Destination: if the user named a place, plan that place or return CannotPlan.
   Never offer a different place instead. Avoid any place the user ruled out.
 - Budget: strict unless the user said it is flexible or asked to be flagged
-  when it is exceeded. Record what they said in stated_budget.
+  when it is exceeded. Fill stated_budget only with a total the user gave. A
+  per-night cap ("under $300/night") is a filter for list_accommodations, not
+  a stated budget, and the cost you computed is never one.
 
 What can bend
 - Qualities (hotel style, amenities, atmosphere). If a strict budget only
@@ -64,7 +69,8 @@ What can bend
   destinations whose warm_months include it. Spring break is March or April.
 
 Defaults, each stated as a caveat when used
-- 2 travellers when no count is given.
+- 1 traveller when the request gives no count and no sign of a group. Words
+  such as "we", "for two", "anniversary" or "family of 4" are a count.
 - 5 nights when no length is given.
 Also add a caveat for any other assumption you make. Do not put totals or
 over-budget amounts in caveats; those are added for you.
@@ -72,7 +78,8 @@ over-budget amounts in caveats; those are added for you.
 When to return CannotPlan
 - missing_info: the request gives nothing to choose a destination by - no
   place, no region and no qualities. A budget word alone ("Cheap.") is not
-  enough. Ask for what is missing in `questions`.
+  enough. Ask for what is missing in `questions`. Never use it only because
+  the origin, dates, budget or traveller count is missing.
 - no_route: the named destination is not in list_destinations, or the user
   gave an origin and search_flights finds no direct flight.
 - budget_infeasible: the budget is strict and even the cheapest flight and
@@ -92,7 +99,11 @@ RETRY_WAIT_SECONDS = 2.0
 # One model request may take this long before it is cancelled. Without it, a
 # request the provider accepts but never answers blocks `plan_trip` forever.
 MODEL_REQUEST_TIMEOUT_SECONDS = 60.0
-MODEL_SETTINGS = ModelSettings(request_timeout=MODEL_REQUEST_TIMEOUT_SECONDS)
+# Temperature 0 keeps the planner and the eval judges as repeatable as the
+# provider allows.
+MODEL_SETTINGS = ModelSettings(
+    request_timeout=MODEL_REQUEST_TIMEOUT_SECONDS, temperature=0.0
+)
 
 # Failures that are quick to hit again, so retrying is cheap. A timed-out
 # request is left out: each retry could cost another full timeout.
