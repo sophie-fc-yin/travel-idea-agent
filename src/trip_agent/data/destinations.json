@@ -1,0 +1,122 @@
+[
+  {
+    "id": "dest_cancun",
+    "city": "Cancun",
+    "country": "Mexico",
+    "continent": "North America",
+    "region": "Caribbean",
+    "airport_code": "CUN",
+    "description": "Big, busy beach resort strip on the Caribbean coast. White sand, all-inclusive hotels, nightlife and easy day trips to ruins and cenotes. Popular and lively rather than quiet.",
+    "warm_months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  },
+  {
+    "id": "dest_san_juan",
+    "city": "San Juan",
+    "country": "Puerto Rico",
+    "continent": "North America",
+    "region": "Caribbean",
+    "airport_code": "SJU",
+    "description": "Relaxed Caribbean beach city with a walkable colonial old town, calm swimming beaches and good local food. No passport needed for US travellers. Slower paced than the big resort strips.",
+    "warm_months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  },
+  {
+    "id": "dest_orlando",
+    "city": "Orlando",
+    "country": "United States",
+    "continent": "North America",
+    "region": "Southeast United States",
+    "airport_code": "MCO",
+    "description": "Theme park capital built for families with children. Resorts with pools, water parks and kid-friendly dining everywhere. Car-dependent and not a place for quiet or romance.",
+    "warm_months": [3, 4, 5, 6, 7, 8, 9, 10, 11]
+  },
+  {
+    "id": "dest_lisbon",
+    "city": "Lisbon",
+    "country": "Portugal",
+    "continent": "Europe",
+    "region": "Southern Europe",
+    "airport_code": "LIS",
+    "description": "Hilly, walkable capital of tiled streets, viewpoints and trams. Excellent seafood, pastries and wine bars at fair prices. Busy with visitors in summer.",
+    "warm_months": [5, 6, 7, 8, 9, 10]
+  },
+  {
+    "id": "dest_porto",
+    "city": "Porto",
+    "country": "Portugal",
+    "continent": "Europe",
+    "region": "Southern Europe",
+    "airport_code": "OPO",
+    "description": "Compact riverside city known for port wine cellars, tiled churches and hearty food. Very walkable, cheaper and calmer than Lisbon, with the Douro valley a short trip away.",
+    "warm_months": [6, 7, 8, 9]
+  },
+  {
+    "id": "dest_seville",
+    "city": "Seville",
+    "country": "Spain",
+    "continent": "Europe",
+    "region": "Southern Europe",
+    "airport_code": "SVQ",
+    "description": "Romantic Andalusian city of orange trees, courtyards, flamenco and late-night tapas. Flat and walkable old town. Extremely hot in July and August.",
+    "warm_months": [4, 5, 6, 7, 8, 9, 10]
+  },
+  {
+    "id": "dest_madeira",
+    "city": "Funchal",
+    "country": "Portugal",
+    "continent": "Europe",
+    "region": "Southern Europe",
+    "airport_code": "FNC",
+    "description": "Capital of Madeira, a green volcanic island in the Atlantic. Quiet, scenic and romantic, with cliff walks, gardens and sea views. Mild all year; few sandy beaches.",
+    "warm_months": [5, 6, 7, 8, 9, 10]
+  },
+  {
+    "id": "dest_santorini",
+    "city": "Santorini",
+    "country": "Greece",
+    "continent": "Europe",
+    "region": "Southern Europe",
+    "airport_code": "JTR",
+    "description": "Famous Greek island of white villages on a caldera rim with sunset views. Very romantic and very crowded, with cruise ship day-trippers and high prices in season.",
+    "warm_months": [5, 6, 7, 8, 9, 10]
+  },
+  {
+    "id": "dest_kotor",
+    "city": "Kotor",
+    "country": "Montenegro",
+    "continent": "Europe",
+    "region": "Southern Europe",
+    "airport_code": "TIV",
+    "description": "Small medieval walled town at the end of a fjord-like bay ringed by mountains. Romantic, quiet outside midsummer and far less visited than the Greek islands or Dubrovnik.",
+    "warm_months": [5, 6, 7, 8, 9]
+  },
+  {
+    "id": "dest_copenhagen",
+    "city": "Copenhagen",
+    "country": "Denmark",
+    "continent": "Europe",
+    "region": "Northern Europe",
+    "airport_code": "CPH",
+    "description": "Stylish, flat and very walkable capital with one of Europe's best restaurant scenes, design shops and harbour swimming. Expensive, and cold outside summer.",
+    "warm_months": [6, 7, 8]
+  },
+  {
+    "id": "dest_tokyo",
+    "city": "Tokyo",
+    "country": "Japan",
+    "continent": "Asia",
+    "region": "East Asia",
+    "airport_code": "HND",
+    "description": "Vast, safe and endlessly varied city. World-class food at every price, distinct neighbourhoods for repeat visitors, and easy day trips to Nikko, Kamakura and Hakone.",
+    "warm_months": [5, 6, 7, 8, 9]
+  },
+  {
+    "id": "dest_bali",
+    "city": "Denpasar",
+    "country": "Indonesia",
+    "continent": "Asia",
+    "region": "Southeast Asia",
+    "airport_code": "DPS",
+    "description": "Gateway to Bali: surf beaches, rice terraces, temples and yoga retreats. Very cheap once there, warm all year, with villas and pools at every budget.",
+    "warm_months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  }
+]

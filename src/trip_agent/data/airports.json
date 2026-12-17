@@ -1,0 +1,16 @@
+[
+  {"code": "JFK", "city": "New York"},
+  {"code": "SFO", "city": "San Francisco"},
+  {"code": "CUN", "city": "Cancun"},
+  {"code": "SJU", "city": "San Juan"},
+  {"code": "MCO", "city": "Orlando"},
+  {"code": "LIS", "city": "Lisbon"},
+  {"code": "OPO", "city": "Porto"},
+  {"code": "SVQ", "city": "Seville"},
+  {"code": "FNC", "city": "Funchal"},
+  {"code": "JTR", "city": "Santorini"},
+  {"code": "TIV", "city": "Kotor"},
+  {"code": "CPH", "city": "Copenhagen"},
+  {"code": "HND", "city": "Tokyo"},
+  {"code": "DPS", "city": "Denpasar"}
+]
