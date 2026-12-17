@@ -98,9 +98,9 @@ Follow-up, two prompts later:
 
 > In addition, the planner should be able to identify this is the same way everybody else spells Tokyo and make sure that it's not case-sensitive to the search flights search. It can also handle a flight/airport search as well, so that we know where it's coming from and going to. In the case that it's not standard, then maybe try to list the destinations and then try to use LLM fuzzy match (instead of building a separate one) to find which destination it is actually referring to.
 
-- **What I was trying to do:** _TODO_
-- **What the tool gave back:** _TODO_
-- **What I kept, changed, or threw away, and why:** _TODO_
+- **What I was trying to do:** I had pictured accommodation as a single search result and forgot, because the examples are so simple, that one city has several stays, each with its own description and price. I wanted to confirm the tool lists every option for a destination so the planner can choose, and doesn't just match and return the first one.
+- **What the tool gave back:** Confirmation that it already returned every stay for a destination ID with its description and price, with an optional price cap and no text search. It renamed the tool from `search_accommodations` to `list_accommodations` because "search" was misleading.
+- **What I kept, changed, or threw away, and why:** I kept the rename and the list behaviour. In the follow-up I had the planner match spellings like "Tokio" itself from the listed places, so no separate fuzzy-matching code was built.
 
 ### 4. Hallucination eval
 
