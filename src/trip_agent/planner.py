@@ -143,8 +143,8 @@ def plan_trip(
         model: Overrides the configured model. Used by tests and the eval.
 
     Raises:
-        MissingCredentialsError: no model was passed and the configured one has
-            no API key.
+        ConfigurationError: no model was passed and `TRIP_AGENT_MODEL` is not
+            set, or (as `MissingCredentialsError`) its API key is missing.
     """
     if not request.strip():
         return CannotPlan(

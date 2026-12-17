@@ -10,7 +10,7 @@ from pydantic_ai.messages import ModelMessage, ModelResponse, ToolCallPart
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 
 from trip_agent import plan_trip, planner
-from trip_agent.config import MissingCredentialsError
+from trip_agent.config import ConfigurationError, MissingCredentialsError
 from trip_agent.models import AgentError, CannotPlan, TripPlan
 
 SAN_JUAN_DRAFT = {
@@ -153,7 +153,15 @@ def test_a_missing_key_raises_before_any_model_call(monkeypatch):
     monkeypatch.setattr("trip_agent.config.load_dotenv", lambda: None)
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-    monkeypatch.delenv("TRIP_AGENT_MODEL", raising=False)
+    monkeypatch.setenv("TRIP_AGENT_MODEL", "google:gemini-3.8-flash")
 
     with pytest.raises(MissingCredentialsError, match="GOOGLE_API_KEY"):
+        plan_trip("Beach week from JFK.")
+
+
+def test_a_missing_model_setting_raises_before_any_model_call(monkeypatch):
+    monkeypatch.setattr("trip_agent.config.load_dotenv", lambda: None)
+    monkeypatch.delenv("TRIP_AGENT_MODEL", raising=False)
+
+    with pytest.raises(ConfigurationError, match="TRIP_AGENT_MODEL"):
         plan_trip("Beach week from JFK.")
