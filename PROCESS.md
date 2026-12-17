@@ -152,19 +152,34 @@ Three prompts, in order, after the first full eval run passed every check on 1 o
 
 ### Overall approach
 
-_TODO: Did I plan first or dive in? Did I let the agent drive or stay in tight control? Why?_
+I planned first. I read the brief and wrote down a rough framework covering as many of the usual decisions as I could think of, then asked Claude to push back on it and add to it.
+
+Normally I would start by researching the existing code, infrastructure and process. This project starts from scratch, and it is a basic MVP, so I did no research on the codebase or on the model.
+
+I stayed in tight control of the requirements and let the agent drive how each part was built. It is good at error cases and tests, and reading the tests it wrote often made me think of more cases to handle.
 
 ### What I reviewed by hand vs. trusted
 
-_TODO: Where did I read every line? Where did I skim? Where did I ship something I didn't fully verify?_
+I review a lot by hand, but not every line. I skim for the things everything else depends on.
+
+- **Read closely:** the data models, since everything is built on them; the mock data, to check it covers the brief's examples, because otherwise tests fail for reasons that are hard to debug later; the budget calculation; and the fallback logic for default assumptions.
+- **Skimmed:** most of the rest.
+- **Shipped without a full read:** the CLI wrapper and the README. They looked right and I merged them, because they are low risk, easy to change and don't affect the agent's logic.
 
 ### What I'd do differently next time
 
-_TODO_
+- **Think harder about failure handling and edge cases up front.** Most of the problems I hit were failures I wasn't expecting.
+- **Test my assumptions instead of just making them.** Several defects came from assumptions nothing checked.
+- **Give the eval more time.** I added the hallucination dimension and its judge late and in a rush, and it shows: many of the reported failures are judge verdicts I don't think are valid.
 
 ### If this had to run at scale
 
-_TODO: What would change about model choice, prompting, schema or eval strategy at 10k requests an hour?_
+10,000 requests an hour is about 3 a second, and each request makes several model calls.
+
+- **Model:** Flash-Lite is cheap and good enough for this, so I would mainly move to the newest Flash version; I had to drop to 3.1 because the newer ones were stalling. At this volume I would also consider a self-hosted model that I can tune.
+- **Prompting:** I would go through the prompt line by line myself. I agreed with most of it on a rough read, but it was too rigid, which showed when a request had no origin.
+- **Schema and search:** picking by description is fast enough for now. If destination and accommodation styles were summarised into tags, a tag filter could be faster and better.
+- **Eval:** I started out assuming that an agent that follows instructions isn't hallucinating. That was wrong, so hallucination stays its own dimension. The budget checks held up.
 
 ## Summary
 
