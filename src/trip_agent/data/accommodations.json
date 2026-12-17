@@ -1,0 +1,45 @@
+[
+  {"id": "acc_cancun_azul_grand", "destination_id": "dest_cancun", "name": "Azul Grand Resort", "description": "Luxury beachfront all-inclusive with three pools, a spa and a kids' club. Polished and large.", "price_per_night_usd": 420},
+  {"id": "acc_cancun_playa_serena", "destination_id": "dest_cancun", "name": "Hotel Playa Serena", "description": "Nice four-star beachfront hotel with a pool, sea-view rooms and a good breakfast.", "price_per_night_usd": 240},
+  {"id": "acc_cancun_casa_centro", "destination_id": "dest_cancun", "name": "Casa Centro Inn", "description": "Basic, clean budget hotel downtown. No pool; 20 minutes by bus to the beach.", "price_per_night_usd": 110},
+
+  {"id": "acc_san_juan_condado_palm", "destination_id": "dest_san_juan", "name": "Condado Palm Resort", "description": "Luxury oceanfront resort with an infinity pool, spa and fine dining.", "price_per_night_usd": 390},
+  {"id": "acc_san_juan_casa_sol", "destination_id": "dest_san_juan", "name": "Casa Sol Boutique Hotel", "description": "Nice boutique hotel in a restored old-town house. Rooftop plunge pool, stylish rooms, five minutes' walk to the beach.", "price_per_night_usd": 185},
+  {"id": "acc_san_juan_ocean_park", "destination_id": "dest_san_juan", "name": "Ocean Park Guesthouse", "description": "Simple budget guesthouse a block from the beach. Shared kitchen, no pool.", "price_per_night_usd": 95},
+
+  {"id": "acc_orlando_lagoon_family", "destination_id": "dest_orlando", "name": "Lagoon Family Resort", "description": "Family resort with a large pool, water slides and a kids' club. Free shuttle to the theme parks.", "price_per_night_usd": 260},
+  {"id": "acc_orlando_parkside_suites", "destination_id": "dest_orlando", "name": "Parkside Suites", "description": "Mid-range family suites with kitchenettes and a small outdoor pool.", "price_per_night_usd": 170},
+  {"id": "acc_orlando_highway_lodge", "destination_id": "dest_orlando", "name": "Highway Lodge", "description": "Budget roadside motel. Clean rooms, free parking, no pool.", "price_per_night_usd": 90},
+
+  {"id": "acc_lisbon_alfama_house", "destination_id": "dest_lisbon", "name": "Alfama House", "description": "Boutique hotel in a tiled townhouse in the old quarter. Twelve individually designed rooms and a terrace with river views.", "price_per_night_usd": 220},
+  {"id": "acc_lisbon_avenida_palace", "destination_id": "dest_lisbon", "name": "Avenida Palace", "description": "Grand luxury hotel on the main avenue with a spa, indoor pool and formal dining.", "price_per_night_usd": 410},
+  {"id": "acc_lisbon_bairro_hostel", "destination_id": "dest_lisbon", "name": "Bairro Rooms", "description": "Budget private rooms above a lively bar street. Central but noisy at night.", "price_per_night_usd": 85},
+
+  {"id": "acc_porto_ribeira_boutique", "destination_id": "dest_porto", "name": "Ribeira Boutique Hotel", "description": "Boutique riverside hotel in a restored merchant house, with a wine bar and views of the bridge.", "price_per_night_usd": 180},
+  {"id": "acc_porto_douro_grand", "destination_id": "dest_porto", "name": "Douro Grand", "description": "Luxury hotel in a former wine lodge with a spa, pool and tasting cellar.", "price_per_night_usd": 340},
+  {"id": "acc_porto_cedofeita_stay", "destination_id": "dest_porto", "name": "Cedofeita Stay", "description": "Simple budget guesthouse in the arts district. Small rooms, friendly hosts.", "price_per_night_usd": 75},
+
+  {"id": "acc_seville_patio_naranjos", "destination_id": "dest_seville", "name": "Patio de los Naranjos", "description": "Romantic boutique hotel around an orange-tree courtyard in the old Jewish quarter. Rooftop plunge pool.", "price_per_night_usd": 230},
+  {"id": "acc_seville_triana_rooms", "destination_id": "dest_seville", "name": "Triana Rooms", "description": "Budget rooms across the river in the flamenco district. Basic, clean, no pool.", "price_per_night_usd": 80},
+
+  {"id": "acc_madeira_quinta_jardim", "destination_id": "dest_madeira", "name": "Quinta do Jardim", "description": "Romantic boutique manor house in hillside gardens above the bay, with a heated pool and sea-view terraces. Quiet and adult-oriented.", "price_per_night_usd": 260},
+  {"id": "acc_madeira_cliff_palace", "destination_id": "dest_madeira", "name": "Cliff Palace Madeira", "description": "Historic luxury hotel on the cliff edge with afternoon tea, a spa and ocean pools.", "price_per_night_usd": 480},
+  {"id": "acc_madeira_old_town_flat", "destination_id": "dest_madeira", "name": "Old Town Flats", "description": "Budget self-catering studios in the old town. No pool or views.", "price_per_night_usd": 90},
+
+  {"id": "acc_santorini_caldera_suites", "destination_id": "dest_santorini", "name": "Caldera Suites", "description": "Luxury cave suites on the caldera rim with private plunge pools and sunset views.", "price_per_night_usd": 650},
+  {"id": "acc_santorini_perissa_inn", "destination_id": "dest_santorini", "name": "Perissa Beach Inn", "description": "Budget family-run hotel by the black sand beach, away from the caldera villages. Small pool.", "price_per_night_usd": 130},
+
+  {"id": "acc_kotor_palazzo_bay", "destination_id": "dest_kotor", "name": "Palazzo on the Bay", "description": "Romantic boutique hotel in a stone palazzo inside the old town walls, with a waterfront terrace restaurant.", "price_per_night_usd": 210},
+  {"id": "acc_kotor_bay_view_rooms", "destination_id": "dest_kotor", "name": "Bay View Rooms", "description": "Budget family guesthouse on the hillside with balconies over the bay. Steep walk from town.", "price_per_night_usd": 70},
+
+  {"id": "acc_copenhagen_nyhavn_house", "destination_id": "dest_copenhagen", "name": "Nyhavn House", "description": "Boutique hotel in a converted canal warehouse with Danish design rooms and a well-known restaurant.", "price_per_night_usd": 280},
+  {"id": "acc_copenhagen_royal_harbour", "destination_id": "dest_copenhagen", "name": "Royal Harbour Hotel", "description": "Luxury five-star hotel on the square with a spa, pool and two-star dining.", "price_per_night_usd": 450},
+  {"id": "acc_copenhagen_vesterbro_pods", "destination_id": "dest_copenhagen", "name": "Vesterbro Pods", "description": "Budget compact rooms in a trendy district near the station. Tiny but well designed.", "price_per_night_usd": 120},
+
+  {"id": "acc_tokyo_marunouchi_tower", "destination_id": "dest_tokyo", "name": "Marunouchi Tower Hotel", "description": "Luxury high-rise hotel beside Tokyo Station with skyline views, a pool and a spa.", "price_per_night_usd": 620},
+  {"id": "acc_tokyo_yanaka_ryokan", "destination_id": "dest_tokyo", "name": "Yanaka Machiya Inn", "description": "Boutique ryokan-style inn in a quiet old neighbourhood few first-time visitors reach. Tatami rooms and a cypress bath.", "price_per_night_usd": 280},
+  {"id": "acc_tokyo_ueno_business", "destination_id": "dest_tokyo", "name": "Ueno Business Hotel", "description": "Budget business hotel. Small efficient rooms, next to the station.", "price_per_night_usd": 140},
+
+  {"id": "acc_bali_ubud_jungle_villa", "destination_id": "dest_bali", "name": "Ubud Jungle Villas", "description": "Luxury private villas with plunge pools over the rice terraces. Spa and yoga pavilion.", "price_per_night_usd": 250},
+  {"id": "acc_bali_canggu_surf_house", "destination_id": "dest_bali", "name": "Canggu Surf House", "description": "Budget surf guesthouse with a shared pool, five minutes from the beach.", "price_per_night_usd": 45}
+]

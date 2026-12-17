@@ -1,0 +1,22 @@
+[
+  {"id": "fl_jfk_cun", "origin_code": "JFK", "destination_code": "CUN", "price_per_person_usd": 190},
+  {"id": "fl_jfk_sju", "origin_code": "JFK", "destination_code": "SJU", "price_per_person_usd": 160},
+  {"id": "fl_jfk_mco", "origin_code": "JFK", "destination_code": "MCO", "price_per_person_usd": 120},
+  {"id": "fl_jfk_lis", "origin_code": "JFK", "destination_code": "LIS", "price_per_person_usd": 380},
+  {"id": "fl_jfk_opo", "origin_code": "JFK", "destination_code": "OPO", "price_per_person_usd": 420},
+  {"id": "fl_jfk_fnc", "origin_code": "JFK", "destination_code": "FNC", "price_per_person_usd": 450},
+  {"id": "fl_jfk_cph", "origin_code": "JFK", "destination_code": "CPH", "price_per_person_usd": 400},
+  {"id": "fl_jfk_hnd", "origin_code": "JFK", "destination_code": "HND", "price_per_person_usd": 750},
+
+  {"id": "fl_sfo_cun", "origin_code": "SFO", "destination_code": "CUN", "price_per_person_usd": 260},
+  {"id": "fl_sfo_mco", "origin_code": "SFO", "destination_code": "MCO", "price_per_person_usd": 210},
+  {"id": "fl_sfo_lis", "origin_code": "SFO", "destination_code": "LIS", "price_per_person_usd": 520},
+  {"id": "fl_sfo_cph", "origin_code": "SFO", "destination_code": "CPH", "price_per_person_usd": 560},
+  {"id": "fl_sfo_hnd", "origin_code": "SFO", "destination_code": "HND", "price_per_person_usd": 480},
+
+  {"id": "fl_lis_opo", "origin_code": "LIS", "destination_code": "OPO", "price_per_person_usd": 60},
+  {"id": "fl_lis_svq", "origin_code": "LIS", "destination_code": "SVQ", "price_per_person_usd": 80},
+  {"id": "fl_lis_fnc", "origin_code": "LIS", "destination_code": "FNC", "price_per_person_usd": 90},
+  {"id": "fl_lis_cph", "origin_code": "LIS", "destination_code": "CPH", "price_per_person_usd": 150},
+  {"id": "fl_lis_jtr", "origin_code": "LIS", "destination_code": "JTR", "price_per_person_usd": 180}
+]
