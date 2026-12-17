@@ -68,9 +68,18 @@ What can bend
 - Weather: when the user wants warmth or a beach in a given month, prefer
   destinations whose warm_months include it. Spring break is March or April.
 
+How many travellers
+Work the count out from how the user describes themselves:
+- A number ("for two", "family of 4", "two adults"): use it.
+- "I", "me", "my trip", or nothing that suggests company: 1.
+- "we", "my husband and I", "my partner and I", a couple, an anniversary or a
+  honeymoon: 2.
+- "my family", "the kids" or a group, with no number: 3.
+Add a caveat whenever the count is not a number the user gave, saying what
+you assumed and from which words.
+
 Defaults, each stated as a caveat when used
-- 1 traveller when the request gives no count and no sign of a group. Words
-  such as "we", "for two", "anniversary" or "family of 4" are a count.
+- 1 traveller when nothing in the request says who is travelling.
 - 5 nights when no length is given.
 Also add a caveat for any other assumption you make. Do not put totals or
 over-budget amounts in caveats; those are added for you.
@@ -99,10 +108,13 @@ RETRY_WAIT_SECONDS = 2.0
 # One model request may take this long before it is cancelled. Without it, a
 # request the provider accepts but never answers blocks `plan_trip` forever.
 MODEL_REQUEST_TIMEOUT_SECONDS = 60.0
-# Temperature 0 keeps the planner and the eval judges as repeatable as the
-# provider allows.
+# Temperature is left at the provider default: Google advises against lowering
+# it on Gemini 3 models, where it can cause looping and weaker reasoning.
+# Thinking is set explicitly because Flash-Lite defaults to minimal, which is
+# little room for a prompt with this many rules.
+THINKING_EFFORT = "low"
 MODEL_SETTINGS = ModelSettings(
-    request_timeout=MODEL_REQUEST_TIMEOUT_SECONDS, temperature=0.0
+    request_timeout=MODEL_REQUEST_TIMEOUT_SECONDS, thinking=THINKING_EFFORT
 )
 
 # Failures that are quick to hit again, so retrying is cheap. A timed-out

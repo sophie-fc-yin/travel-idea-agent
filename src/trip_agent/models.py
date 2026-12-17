@@ -107,7 +107,11 @@ class PlanDraft(BaseModel):
     accommodation_id: str = Field(description="ID returned by list_accommodations.")
     nights: int = Field(gt=0, description="Defaults to 5 when the user gave no length.")
     travellers: int = Field(
-        gt=0, description="Defaults to 1 when the user gave no count."
+        gt=0,
+        description=(
+            "Worked out from the request: a stated number, 1 for 'I', 2 for a "
+            "couple, 3 for an unnumbered family. 1 when nothing says."
+        ),
     )
     stated_budget: StatedBudget | None = Field(
         default=None,
